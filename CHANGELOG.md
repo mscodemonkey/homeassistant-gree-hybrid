@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3 - 2026-12-16
+
+- Show the standard 16–30 °C (61–86 °F) thermostat range in Home Assistant.
+
+
 ## 0.2.2 - 2026-10-09
 
 - Start responsive units even when another unit is offline. Reload the integration

@@ -1,4 +1,8 @@
-"""Support for Gree Hybrid climate devices."""
+"""Expose Gree air conditioners as Home Assistant climate entities.
+
+The entities own Home Assistant's presentation of climate controls. The device
+coordinator owns the state exchanged with the air conditioner.
+"""
 
 from __future__ import annotations
 
@@ -46,8 +50,6 @@ from .entity import GreeCloudEntity
 from .protocol.device import (
     TEMP_MAX,
     TEMP_MAX_F,
-    TEMP_MIN,
-    TEMP_MIN_F,
     FanSpeed,
     HorizontalSwing,
     Mode,
@@ -57,6 +59,11 @@ from .protocol.device import (
 )
 
 _LOGGER = logging.getLogger(__name__)
+
+# Use the standard remote-control minimum for the thermostat. The protocol
+# also accepts lower setpoints for units with extended heating ranges.
+CLIMATE_TEMP_MIN = 16
+CLIMATE_TEMP_MIN_F = 61
 
 HVAC_MODES = {
     Mode.Auto: HVACMode.AUTO,
@@ -129,7 +136,7 @@ class GreeCloudClimateEntity(GreeCloudEntity, ClimateEntity):
     _attr_swing_modes = SWING_MODES
     _attr_name = None
     _attr_temperature_unit = UnitOfTemperature.CELSIUS
-    _attr_min_temp = TEMP_MIN
+    _attr_min_temp = CLIMATE_TEMP_MIN
     _attr_max_temp = TEMP_MAX
 
     def __init__(self, coordinator: DeviceDataUpdateCoordinator) -> None:
@@ -328,7 +335,7 @@ class GreeCloudClimateEntity(GreeCloudEntity, ClimateEntity):
         if units == TemperatureUnits.C and self._attr_temperature_unit != UnitOfTemperature.CELSIUS:
             _LOGGER.debug("Setting temperature unit to Celsius")
             self._attr_temperature_unit = UnitOfTemperature.CELSIUS
-            self._attr_min_temp = TEMP_MIN
+            self._attr_min_temp = CLIMATE_TEMP_MIN
             self._attr_max_temp = TEMP_MAX
         elif (
             units == TemperatureUnits.F
@@ -336,7 +343,7 @@ class GreeCloudClimateEntity(GreeCloudEntity, ClimateEntity):
         ):
             _LOGGER.debug("Setting temperature unit to Fahrenheit")
             self._attr_temperature_unit = UnitOfTemperature.FAHRENHEIT
-            self._attr_min_temp = TEMP_MIN_F
+            self._attr_min_temp = CLIMATE_TEMP_MIN_F
             self._attr_max_temp = TEMP_MAX_F
 
         super()._handle_coordinator_update()
