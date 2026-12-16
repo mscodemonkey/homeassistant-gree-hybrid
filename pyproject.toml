@@ -1,6 +1,6 @@
 [project]
 name = "homeassistant-gree-hybrid"
-version = "0.2.3"
+version = "0.2.4"
 description = "Self-contained local and cloud Gree integration for Home Assistant"
 requires-python = ">=3.12"
 dependencies = [
