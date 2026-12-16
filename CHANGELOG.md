@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4 - 2026-12-16
+
+- Show the discovered device model and report firmware separately in Home Assistant.
+
+
 ## 0.2.3 - 2026-12-16
 
 - Show the standard 16–30 °C (61–86 °F) thermostat range in Home Assistant.
